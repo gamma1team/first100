@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First100 — your first 100 customers with €0</title>
+<meta name="claude:search" content="Clickable prototype of a platform where young founders find their first testers and first 100 customers with almost no budget. Users browse products, accept an NDA, test and give feedback, earn credits, hire top freelance testers, and fill effectuation and Value Proposition Canvas fields. Light card-based web app, similar to a product launch marketplace or beta-testing community.">
+
 <style>
 :root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--muted:#6b6b70;--line:#e4e2dc;--acc:#ff5a36;--acc2:#2b59ff;--ok:#1f9d55;--warn:#c27c0e;--r:14px}
 *{box-sizing:border-box}
@@ -59,6 +61,18 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px;bord
 .mod{font-size:13px;display:flex;align-items:center;gap:6px;color:var(--muted)}
 .mod input{width:auto}
 ul.clean{margin:6px 0;padding-left:18px}ul.clean li{margin:4px 0}
+@media(max-width:760px){
+ header{position:static}
+ .top{padding:10px 14px;gap:8px}
+ .slogan{display:none}
+ nav{order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ nav button{flex:none;padding:7px 11px}
+ .wallet{margin-left:auto}
+ .mod{order:4;font-size:12px}
+ main{padding:16px 14px 50px}
+ h1{font-size:24px}
+}
 </style>
 </head>
 <body>
