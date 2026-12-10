@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First100 — your first 100 customers with €0</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--muted:#6b6b70;--line:#e4e2dc;--acc:#ff5a36;--acc2:#2b59ff;--ok:#1f9d55;--warn:#c27c0e;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.top{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px}.logo span{color:var(--acc)}
+.slogan{color:var(--muted);font-size:13px}
+nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav button{border:0;background:none;padding:8px 12px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;color:var(--muted)}
+nav button.on{background:var(--ink);color:#fff}
+.wallet{display:flex;gap:8px;font-size:13px}
+.pill{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.5px}h2{font-size:20px;margin:0 0 10px}h3{margin:0 0 4px;font-size:17px}
+.sub{color:var(--muted);margin:0 0 20px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+input,select,textarea{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+textarea{min-height:64px;resize:vertical}
+.bar input{flex:1;min-width:200px}.bar select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.chip.star{background:#fff4d6;border-color:#f2d27a}.chip.boost{background:#ffe7e0;border-color:#ffb9a6}.chip.theory{background:#e8edff;border-color:#bccbff;color:#1c3fb8}
+.prog{height:8px;background:var(--bg);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc)}
+.small{font-size:13px;color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer;background:var(--ink);color:#fff}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.acc{background:var(--acc)}.btn.blue{background:var(--acc2)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.vpc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vpc .side{border-radius:12px;padding:12px}
+.vpc .cust{background:#fff4f0;border:1px solid #ffd0c2}.vpc .val{background:#eef2ff;border:1px solid #cdd8ff}
+.vpc b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.5px;margin-top:8px}
+.vpc b:first-of-type{margin-top:0}
+.nda{background:#fffaf0;border:1px dashed var(--warn);border-radius:12px;padding:14px}
+.overlay{position:fixed;inset:0;background:rgba(20,20,25,.45);display:flex;align-items:flex-start;justify-content:center;padding:40px 14px;overflow:auto;z-index:50}
+.modal{background:#fff;border-radius:18px;max-width:760px;width:100%;padding:22px;position:relative}
+.x{position:absolute;right:14px;top:12px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted)}
+label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:99;font-size:14px;max-width:90%}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rank{font-weight:800;color:var(--acc)}
+.meter{height:10px;background:var(--bg);border-radius:99px;overflow:hidden;margin:6px 0}.meter i{display:block;height:100%}
+.fb{border-top:1px solid var(--line);padding:8px 0;font-size:14px}
+.hint{background:#e8edff;border-radius:10px;padding:10px 12px;font-size:13px;color:#1c3fb8;margin:10px 0}
+.mod{font-size:13px;display:flex;align-items:center;gap:6px;color:var(--muted)}
+.mod input{width:auto}
+ul.clean{margin:6px 0;padding-left:18px}ul.clean li{margin:4px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><div class="logo">First<span>100</span></div><div class="slogan">Your first 100 customers with €0</div></div>
+    <nav id="nav"></nav>
+    <div class="wallet" id="wallet"></div>
+    <label class="mod"><input type="checkbox" id="modT"> Moderator mode</label>
+  </div>
+</header>
+<main id="app"></main>
+<div id="modal"></div>
+
+<script>
+const KEY='first100_proto_v1';
+const SEGMENTS=['Students','Gamers','Freelancers','Small businesses','Creators','Parents'];
+
+function seed(){return{
+ me:{name:'You',credits:3,balance:20,lossLimit:30,spent:0,bird:{who:'',know:'',whom:''},ndas:{},joined:{},tested:{},partners:[]},
+ log:[],
+ testers:[
+  {id:'t1',name:'Andrius K.',skills:'Mobile apps, bug reports',rating:4.9,tests:128,rate:25},
+  {id:'t2',name:'Sofia M.',skills:'UX & onboarding flows',rating:4.8,tests:96,rate:20},
+  {id:'t3',name:'Dmytro P.',skills:'Games, balance & difficulty',rating:4.7,tests:143,rate:15},
+  {id:'t4',name:'Greta V.',skills:'Accessibility, web',rating:4.9,tests:54,rate:30},
+  {id:'t5',name:'Tomas R.',skills:'Basic security & payments flows',rating:4.6,tests:71,rate:40},
+  {id:'t6',name:'Ana L.',skills:'EdTech, student products',rating:4.5,tests:39,rate:10}
+ ],
+ products:[
+  P('p1','GymBuddy Match','Find a gym partner at your level in Vilnius.','Students','Lukas',34,true,{type:'credits'},5,
+   ['Stay consistent with training'],['Going alone is boring','Friends have other schedules'],['Motivation','New friends'],
+   ['Mobile web app'],['Matches by time & level'],['Weekly streaks with your buddy'],['fitness','social']),
+  P('p2','PixelFarm','A cozy pixel farming game for 10-minute breaks.','Gamers','Ieva',61,true,{type:'cash',amount:3},4,
+   ['Relax between lectures'],['Most games need hours','Pay-to-win mechanics'],['Quick sense of progress'],
+   ['Browser game'],['Sessions of 10 min max'],['Daily harvest rewards'],['game','indie']),
+  P('p3','InvoiceSnap','Turn a photo of a receipt into an invoice in 10 seconds.','Freelancers','Marta',12,false,{type:'perk',text:'Lifetime free Pro plan'},6,
+   ['Get paid on time'],['Manual invoices take time','Lost receipts'],['Look professional'],
+   ['Web app + camera'],['Auto-fill from photo'],['PDF invoice with your logo'],['finance','tool']),
+  P('p4','LeftoverLT','Cafés sell unsold food at −60% before closing.','Small businesses','Rokas',23,false,{type:'credits'},3,
+   ['Reduce food waste costs'],['Unsold food is thrown away'],['Extra evening revenue'],
+   ['Map of offers'],['1-click listing for the café'],['New customers who come back'],['food','local']),
+  P('p5','NoteSwap','Students trade lecture notes for coins.','Students','Karolina',78,true,{type:'perk',text:'3 months Premium'},2,
+   ['Pass exams'],['Missed lectures','Messy notes'],['Better grades with less stress'],
+   ['Notes marketplace'],['Notes rated by peers'],['Earn coins from your own notes'],['study','education']),
+  P('p6','TinyTutor','15-minute AI math explainers for parents.','Parents','Oleh',9,false,{type:'cash',amount:5},3,
+   ['Help kids with homework'],['Forgot school math','No time'],['Confident evenings'],
+   ['Short video explainers'],['Step-by-step in plain language'],['Mini quizzes for kids'],['education','AI']),
+  P('p7','ClipCutter','Cuts long streams into short vertical clips automatically.','Creators','Mantas',41,false,{type:'credits'},4,
+   ['Grow on short-video platforms'],['Editing takes hours'],['More views from same content'],
+   ['Web tool'],['Auto-detects highlights'],['Captions in one click'],['video','creator']),
+  Object.assign(P('p8','RoomieFinder','Match with roommates by lifestyle, not just budget.','Students','me',17,false,{type:'credits'},2,
+   ['Find a flat-mate fast'],['Bad roommate experiences','Facebook groups are chaos'],['Calm home, shared costs'],
+   ['Matching web app'],['Lifestyle quiz (sleep, guests, cleanliness)'],['Verified student profiles'],['housing','students']),
+   {feedback:[{by:'Ieva',rating:4,good:'The quiz is fun and quick.',bad:'I could not filter by district.',date:'2026-12-08'},
+              {by:'Lukas',rating:3,good:'Clean design.',bad:'Most users want a flat, not just a roommate.',date:'2026-12-09'}],
+    lemonade:[{surprise:'Most users want a flat, not just a roommate.',opportunity:'Partner with 2 student dorm agencies and list rooms — a new revenue line.'}],
+    ndaLog:[{by:'Ieva',date:'2026-12-08 14:02'},{by:'Lukas',date:'2026-12-09 09:41'}]})
+ ]}}
+function P(id,name,tagline,segment,owner,adopters,promising,reward,slots,jobs,pains,gains,prods,relievers,creators,tags){
+ return{id,name,tagline,segment,owner,adopters,promising,reward,slots,boosted:false,tags,
+  vpc:{jobs,pains,gains,prods,relievers,creators},feedback:[],lemonade:[],ndaLog:[]}}
+
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.products)S=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let view='discover',q='',seg='All',mod=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`};
+const prod=id=>S.products.find(p=>p.id===id);
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function log(t){S.log.unshift(now()+' — '+t);S.log=S.log.slice(0,30)}
+function T(name){return `<span class="chip theory" title="Management theory used here">${name}</span>`}
+
+// Affordable loss guard: every euro spent is checked against the founder's own limit
+function canSpend(x){
+ if(x>S.me.balance)return `Not enough balance (€${S.me.balance}). Top up in your profile (demo money).`;
+ if(S.me.spent+x>S.me.lossLimit)return `Blocked by your affordable loss limit: you set €${S.me.lossLimit}, already spent €${S.me.spent}. This would cost €${x}.`;
+ return null}
+function spend(x,what){S.me.balance-=x;S.me.spent+=x;log(`Spent €${x} on ${what}`)}
+
+const TABS=[['discover','Discover'],['promising','★ Promising'],['testers','Top testers'],['add','+ Add product'],['profile','My profile'],['theory','Theory inside']];
+function render(){
+ $('nav').innerHTML=TABS.map(([k,l])=>`<button class="${view===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
+ $('wallet').innerHTML=`<span class="pill">💶 €${S.me.balance}</span><span class="pill">🔁 ${S.me.credits} credits</span>`;
+ $('app').innerHTML=V[view]();save()}
+function go(v){view=v;render();scrollTo(0,0)}
+
+function rewardText(p){
+ if(p.reward.type==='credits')return '🔁 Free swap: tester earns 1 credit';
+ if(p.reward.type==='cash')return `💶 €${p.reward.amount} per test`;
+ return `🎁 ${esc(p.reward.text)}`}
+
+function card(p){
+ const pct=Math.min(100,p.adopters);
+ return `<div class="card">
+  <div class="chips">${p.promising?'<span class="chip star">★ Promising</span>':''}${p.boosted?'<span class="chip boost">Boosted</span>':''}${p.owner==='me'?'<span class="chip">Your product</span>':''}<span class="chip">${esc(p.segment)}</span></div>
+  <h3>${esc(p.name)}</h3><p>${esc(p.tagline)}</p>
+  <div class="small"><b>${p.adopters}/100</b> first customers</div><div class="prog"><i style="width:${pct}%"></i></div>
+  <div class="small">${rewardText(p)} · ${p.slots} tester slot${p.slots===1?'':'s'} open</div>
+  <div class="row" style="margin-top:auto"><button class="btn" onclick="openP('${p.id}')">Open</button>
+  ${mod?`<button class="btn sec" onclick="togglePromising('${p.id}')">${p.promising?'Remove from Promising':'★ Mark promising'}</button>`:''}</div>
+ </div>`}
+
+function list(promOnly){
+ let ps=S.products.filter(p=>!promOnly||p.promising);
+ if(seg!=='All')ps=ps.filter(p=>p.segment===seg);
+ if(q){const s=q.toLowerCase();ps=ps.filter(p=>(p.name+' '+p.tagline+' '+p.tags.join(' ')+' '+p.segment).toLowerCase().includes(s))}
+ ps.sort((a,b)=>(b.boosted-a.boosted)||(b.promising-a.promising)||(b.adopters-a.adopters));
+ return ps}
+
+const V={
+discover(){const ps=list(false);return `
+ <h1>Discover products</h1><p class="sub">Founders who built something in a weekend and need their first 100 customers. Test, give feedback, join as an early customer.</p>
+ ${filters()}<div class="grid">${ps.map(card).join('')||'<p>No products match.</p>'}</div>`},
+promising(){const ps=list(true);return `
+ <h1>★ Promising</h1><p class="sub">Hand-picked by our moderators to separate noise from real potential. Turn on <b>Moderator mode</b> (top right) to curate this list.</p>
+ ${filters()}<div class="grid">${ps.map(card).join('')||'<p>No promising products in this filter yet.</p>'}</div>`},
+testers(){const ts=[...S.testers].sort((a,b)=>b.rating*b.tests-a.rating*a.tests);return `
+ <h1>Top testers</h1><p class="sub">Freelance testers ranked by rating × completed tests. Have a budget? Hire one directly — every hire is covered by an NDA and checked against your affordable loss limit.</p>
+ <div class="box"><table><tr><th>#</th><th>Tester</th><th>Skills</th><th>Rating</th><th>Tests</th><th>Rate</th><th></th></tr>
+ ${ts.map((t,i)=>`<tr><td class="rank">${i+1}</td><td><b>${esc(t.name)}</b></td><td>${esc(t.skills)}</td><td>⭐ ${t.rating}</td><td>${t.tests}</td><td>€${t.rate}</td><td><button class="btn blue" onclick="hire('${t.id}')">Hire</button></td></tr>`).join('')}
+ </table></div>
+ <div class="hint">No money? You don't need to hire anyone — swap tests with other founders for free using credits ${T('Crazy quilt')}</div>`},
+add(){return `
+ <h1>Add your product</h1><p class="sub">Posting is free. You fill the Value Proposition Canvas so testers and customers instantly see who it's for.</p>
+ <div class="two"><div class="box">
+  <h2>Basics ${T('Customer segments')}</h2>
+  <label>Product name</label><input id="a_name" placeholder="e.g. RoomieFinder">
+  <label>One-line pitch</label><input id="a_tag" placeholder="What does it do, for whom?">
+  <label>Customer segment</label><select id="a_seg">${SEGMENTS.map(s=>`<option>${s}</option>`).join('')}</select>
+  <label>Keywords (comma separated)</label><input id="a_kw" placeholder="housing, students">
+  <h2 style="margin-top:18px">Tester reward ${T('Affordable loss')}</h2>
+  <select id="a_rt" onchange="addCost()"><option value="credits">Free swap — 1 credit per tester slot</option><option value="perk">Perk (lifetime deal, discount…)</option><option value="cash">Cash per test (from your balance)</option></select>
+  <label>Perk text / € per test</label><input id="a_rv" placeholder="e.g. 6 months free  /  3" oninput="addCost()">
+  <label>Tester slots</label><input id="a_sl" type="number" min="1" max="20" value="3" oninput="addCost()">
+  <label class="mod" style="margin-top:12px"><input type="checkbox" id="a_bo" onchange="addCost()"> Boost to the top of Discover for €2</label>
+  <div id="a_cost" class="hint"></div>
+ </div><div class="box">
+  <h2>Value Proposition Canvas ${T('VPC')}</h2>
+  <p class="small">One item per line.</p>
+  <div class="vpc"><div class="side cust"><b>Customer jobs</b><textarea id="v_jobs"></textarea><b>Pains</b><textarea id="v_pains"></textarea><b>Gains</b><textarea id="v_gains"></textarea></div>
+  <div class="side val"><b>Products & services</b><textarea id="v_prods"></textarea><b>Pain relievers</b><textarea id="v_rel"></textarea><b>Gain creators</b><textarea id="v_cre"></textarea></div></div>
+  <button class="btn acc" style="margin-top:14px;width:100%" onclick="addProduct()">Publish product</button>
+ </div></div>`},
+profile(){const m=S.me,mine=S.products.filter(p=>p.owner==='me');const used=Math.min(100,Math.round(m.spent/Math.max(1,m.lossLimit)*100));
+ return `<h1>My profile</h1><p class="sub">Start from what you already have — not from what you wish you had.</p>
+ <div class="two">
+ <div class="box"><h2>Bird in hand ${T('Effectuation')}</h2>
+  <label>Who I am</label><textarea id="b_who" placeholder="e.g. 2nd-year ISM student, into gaming">${esc(m.bird.who)}</textarea>
+  <label>What I know</label><textarea id="b_know" placeholder="e.g. web design, TikTok editing">${esc(m.bird.know)}</textarea>
+  <label>Whom I know</label><textarea id="b_whom" placeholder="e.g. 300 classmates, a café owner, a Discord server">${esc(m.bird.whom)}</textarea>
+  <button class="btn" style="margin-top:10px" onclick="birdSuggest()">Suggest zero-cost channels</button>
+  <div id="b_out">${birdHTML()}</div></div>
+ <div>
+  <div class="box"><h2>Wallet</h2><div class="row"><span class="pill">💶 Balance €${m.balance}</span><span class="pill">🔁 ${m.credits} credits</span>
+   <button class="btn sec" onclick="topUp()">Top up €10 (demo)</button></div>
+   <p class="small">Credits are earned by testing other founders' products and spent to get testers for yours. Money is optional.</p></div>
+  <div class="box" style="margin-top:16px"><h2>Affordable loss ${T('Effectuation')}</h2>
+   <p class="small">How much are you willing to lose on this product — even if it fails? First100 blocks any spending above this.</p>
+   <div class="row"><input type="number" id="lossIn" value="${m.lossLimit}" style="width:110px"><button class="btn sec" onclick="setLoss()">Save limit</button></div>
+   <div class="meter"><i style="width:${used}%;background:${used>80?'var(--acc)':'var(--ok)'}"></i></div>
+   <div class="small">Spent €${m.spent} of €${m.lossLimit}</div></div>
+  <div class="box" style="margin-top:16px"><h2>Crazy quilt — my partners ${T('Effectuation')}</h2>
+   <p class="small">Founders you swapped tests with. They're your first allies and possible co-marketing partners.</p>
+   ${m.partners.length?`<div class="chips">${m.partners.map(x=>`<span class="chip">🤝 ${esc(x)}</span>`).join('')}</div>`:'<p class="small"><i>No partners yet — test someone\'s product in Discover.</i></p>'}</div>
+ </div></div>
+ <div class="box" style="margin-top:16px"><h2>My products</h2>${mine.map(p=>`<div class="fb row" style="justify-content:space-between"><span><b>${esc(p.name)}</b> — ${p.adopters}/100 customers · ${p.feedback.length} feedback · ${p.lemonade.length} lemonade</span><button class="btn sec" onclick="openP('${p.id}')">Manage</button></div>`).join('')||'<p class="small">None yet.</p>'}</div>
+ <div class="box" style="margin-top:16px"><h2>Activity</h2>${S.log.length?`<ul class="clean small">${S.log.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:'<p class="small">Nothing yet.</p>'}
+ <button class="btn sec" style="margin-top:8px" onclick="if(confirmReset())reset()">Reset demo data</button></div>`},
+theory(){const r=(t,i,w)=>`<tr><td><b>${t}</b></td><td>${i}</td><td>${w}</td></tr>`;return `
+ <h1>Management theory inside the app</h1><p class="sub">Problem M5: young founders can build a product in a weekend but have no money and no audience. First100 helps them win the first 100 customers with almost no budget.</p>
+ <div class="box"><table><tr><th>Theory</th><th>Idea</th><th>Where it lives in First100</th></tr>
+ ${r('Bird in hand','Start with who you are, what you know and whom you know.','My profile → three fields generate zero-cost marketing channels from your own means.')}
+ ${r('Affordable loss','Decide upfront what you can afford to lose, not what you hope to gain.','My profile → loss limit. Every boost, cash reward or tester hire is blocked above it. Free credit swaps cost €0.')}
+ ${r('Crazy quilt','Build the venture with partners who self-select and commit.','Test-for-test credit swap: every founder is also a tester. Partners list in your profile.')}
+ ${r('Lemonade','Turn surprises and failures into opportunities.','Product page → owner turns negative feedback into a new opportunity (Lemonade log).')}
+ ${r('Customer segments','Know exactly who the product is for.','Every product picks a segment; testers and customers filter by it.')}
+ ${r('Value Proposition Canvas','Match customer jobs, pains, gains with products, pain relievers, gain creators.','Required canvas when adding a product; shown on every product page.')}
+ </table></div>
+ <div class="two" style="margin-top:16px"><div class="box"><h2>Free path (€0)</h2><ul class="clean"><li>Post product for free</li><li>Earn credits by testing others</li><li>Spend credits to get testers</li><li>Collect first customers (X/100)</li></ul></div>
+ <div class="box"><h2>Paid path (optional)</h2><ul class="clean"><li>Boost for €2</li><li>Cash rewards per test</li><li>Hire top freelance testers (10% platform fee = business model)</li><li>All protected by NDA + affordable loss limit</li></ul></div></div>
+ <div class="hint">Idea protection: public teaser only → full canvas after a click-through NDA → owner sees who accepted and when (access log).</div>`}
+};
+
+function filters(){return `<div class="bar"><input placeholder="Search by keyword…" value="${esc(q)}" oninput="q=this.value;rerenderKeepFocus(this)"><select onchange="seg=this.value;render()">${['All',...SEGMENTS].map(s=>`<option ${s===seg?'selected':''}>${s}</option>`).join('')}</select></div>`}
+function rerenderKeepFocus(el){const pos=el.selectionStart;render();const i=document.querySelector('.bar input');i.focus();i.setSelectionRange(pos,pos)}
+
+// ---------- product modal ----------
+function modal(html){$('modal').innerHTML=`<div class="overlay" onclick="if(event.target===this)closeM()"><div class="modal"><button class="x" onclick="closeM()">×</button>${html}</div></div>`}
+function closeM(){$('modal').innerHTML='';render()}
+function li(a){return `<ul class="clean">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
+function openP(id){const p=prod(id),own=p.owner==='me',ok=own||S.me.ndas[id];
+ let h=`<div class="chips">${p.promising?'<span class="chip star">★ Promising</span>':''}<span class="chip">${esc(p.segment)}</span>${p.tags.map(t=>`<span class="chip">#${esc(t)}</span>`).join('')}</div>
+ <h1 style="margin-top:8px">${esc(p.name)}</h1><p class="sub" style="margin-bottom:8px">${esc(p.tagline)} — by <b>${own?'you':esc(p.owner)}</b></p>
+ <div class="small"><b>${p.adopters}/100</b> first customers</div><div class="prog" style="margin-bottom:14px"><i style="width:${Math.min(100,p.adopters)}%"></i></div>`;
+ if(!ok){h+=`<div class="nda"><h3>🔒 Full details are protected</h3><p class="small">To see the full Value Proposition Canvas and test this product you must accept the founder's Non-Disclosure Agreement: you won't copy, share or build on this idea without the founder's written permission. Your name and the time are recorded and visible to the founder.</p>
+  <label class="mod"><input type="checkbox" id="ndaC"> I accept the NDA</label><button class="btn" style="margin-top:8px" onclick="acceptNDA('${id}')">Unlock details</button></div>`}
+ else{
+  h+=`<h2>Value Proposition Canvas ${T('VPC')}</h2><div class="vpc"><div class="side cust"><b>Customer jobs</b>${li(p.vpc.jobs)}<b>Pains</b>${li(p.vpc.pains)}<b>Gains</b>${li(p.vpc.gains)}</div>
+  <div class="side val"><b>Products & services</b>${li(p.vpc.prods)}<b>Pain relievers</b>${li(p.vpc.relievers)}<b>Gain creators</b>${li(p.vpc.creators)}</div></div>`;
+  if(!own)h+=`<p class="small">✅ NDA accepted ${esc(S.me.ndas[id])}</p>
+   <div class="box" style="margin-top:10px"><div class="small" style="margin-bottom:8px">Reward for testing: <b>${rewardText(p)}</b> · ${p.slots} slots open</div><div class="row">
+   <button class="btn acc" ${S.me.tested[id]||!p.slots?'disabled':''} onclick="testForm('${id}')">${S.me.tested[id]?'You tested this ✓':p.slots?'Test & give feedback':'No slots open'}</button>
+   <button class="btn sec" ${S.me.joined[id]?'disabled':''} onclick="join('${id}')">${S.me.joined[id]?'You are an early customer ✓':'Join as early customer'}</button></div><div id="tf"></div></div>`;
+  else h+=ownerPanel(p)}
+ modal(h)}
+function ownerPanel(p){return `
+ <div class="two" style="margin-top:16px"><div class="box"><h2>Feedback (${p.feedback.length})</h2>
+ ${p.feedback.map(f=>`<div class="fb"><b>${esc(f.by)}</b> ⭐${f.rating} <span class="small">${esc(f.date)}</span><br>👍 ${esc(f.good)}<br>👎 ${esc(f.bad)}</div>`).join('')||'<p class="small">No feedback yet.</p>'}
+ <div class="row" style="margin-top:10px"><button class="btn sec" onclick="addSlot('${p.id}')">Open 1 more tester slot (1 credit)</button>
+ <button class="btn sec" ${p.boosted?'disabled':''} onclick="boost('${p.id}')">${p.boosted?'Boosted ✓':'Boost €2'}</button></div></div>
+ <div class="box"><h2>Lemonade ${T('Effectuation')}</h2><p class="small">Got a surprise or bad feedback? Turn it into an opportunity.</p>
+ ${p.lemonade.map(l=>`<div class="fb">🍋 <b>Surprise:</b> ${esc(l.surprise)}<br>➡️ <b>Opportunity:</b> ${esc(l.opportunity)}</div>`).join('')}
+ <label>Surprise / problem</label><input id="l_s"><label>Opportunity</label><input id="l_o"><button class="btn" style="margin-top:8px" onclick="addLemon('${p.id}')">Add lemonade</button></div></div>
+ <div class="box" style="margin-top:16px"><h2>🔒 NDA access log</h2>${p.ndaLog.map(n=>`<div class="fb">${esc(n.by)} accepted NDA · ${esc(n.date)}</div>`).join('')||'<p class="small">Nobody has opened your details yet.</p>'}</div>`}
+
+function acceptNDA(id){if(!$('ndaC').checked)return toast('Please tick the NDA checkbox first');const p=prod(id);S.me.ndas[id]=now();p.ndaLog.push({by:S.me.name,date:now()});log(`Accepted NDA for ${p.name}`);save();openP(id)}
+function join(id){const p=prod(id);S.me.joined[id]=1;p.adopters++;log(`Joined ${p.name} as early customer`);toast(`You're customer #${p.adopters} of ${p.name}!`);save();openP(id)}
+function testForm(id){$('tf').innerHTML=`<label>Rating</label><select id="f_r"><option>5</option><option>4</option><option selected>3</option><option>2</option><option>1</option></select>
+ <label>What worked</label><textarea id="f_g"></textarea><label>What didn't work</label><textarea id="f_b"></textarea><button class="btn" style="margin-top:8px" onclick="sendFb('${id}')">Send feedback</button>`}
+function sendFb(id){const p=prod(id),g=$('f_g').value.trim(),b=$('f_b').value.trim();if(!g||!b)return toast('Please fill both fields');
+ p.feedback.push({by:S.me.name,rating:+$('f_r').value,good:g,bad:b,date:now().slice(0,10)});p.slots--;S.me.tested[id]=1;
+ let msg;if(p.reward.type==='credits'){S.me.credits++;msg='+1 credit earned'}else if(p.reward.type==='cash'){S.me.balance+=p.reward.amount;msg=`+€${p.reward.amount} earned`}else msg=`Perk unlocked: ${p.reward.text}`;
+ if(!S.me.partners.includes(p.owner))S.me.partners.push(p.owner);
+ log(`Tested ${p.name} — ${msg}`);toast(msg+' · '+p.owner+' added to your partners');save();openP(id)}
+function addLemon(id){const s=$('l_s').value.trim(),o=$('l_o').value.trim();if(!s||!o)return toast('Fill both fields');prod(id).lemonade.push({surprise:s,opportunity:o});log('Added lemonade to '+prod(id).name);save();openP(id)}
+function addSlot(id){if(S.me.credits<1)return toast('No credits — test someone else\'s product to earn one');S.me.credits--;prod(id).slots++;log('Opened tester slot for '+prod(id).name);save();openP(id)}
+function boost(id){const e=canSpend(2);if(e)return toast(e);spend(2,'boost of '+prod(id).name);prod(id).boosted=true;save();openP(id)}
+function togglePromising(id){const p=prod(id);p.promising=!p.promising;log(`Moderator ${p.promising?'marked':'removed'} ${p.name} ${p.promising?'as':'from'} promising`);render()}
+
+// ---------- hire ----------
+function hire(tid){const t=S.testers.find(x=>x.id===tid);const mine=S.products.filter(p=>p.owner==='me');
+ modal(`<h1>Hire ${esc(t.name)}</h1><p class="sub">${esc(t.skills)} · ⭐ ${t.rating} · ${t.tests} tests</p>
+ <label>Which product?</label><select id="h_p">${mine.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')||'<option>— add a product first —</option>'}</select>
+ <label>Task</label><textarea id="h_t" placeholder="e.g. Test the sign-up flow on Android and report bugs"></textarea>
+ <label>Payment (€)</label><input id="h_a" type="number" value="${t.rate}" oninput="hireCalc()">
+ <div class="hint" id="h_c"></div>
+ <div class="nda"><label class="mod"><input type="checkbox" id="h_n"> Tester signs a Non-Disclosure Agreement for this job (required)</label></div>
+ <button class="btn blue" style="margin-top:12px" onclick="doHire('${tid}')">Send paid request</button>`);hireCalc()}
+function hireCalc(){const a=+$('h_a').value||0,e=canSpend(a);$('h_c').innerHTML=`Tester gets €${(a*.9).toFixed(2)} · platform fee €${(a*.1).toFixed(2)} (10%)<br>Your affordable loss: €${S.me.spent} spent of €${S.me.lossLimit}${e?`<br><b style="color:var(--acc)">⚠ ${esc(e)}</b>`:''}`}
+function doHire(tid){const t=S.testers.find(x=>x.id===tid),a=+$('h_a').value||0;
+ if(!S.products.some(p=>p.owner==='me'))return toast('Add a product first');if(!$('h_t').value.trim())return toast('Describe the task');if(!$('h_n').checked)return toast('NDA is required for paid jobs');if(a<=0)return toast('Enter an amount');
+ const e=canSpend(a);if(e)return toast(e);spend(a,`hiring ${t.name}`);const p=prod($('h_p').value);p.ndaLog.push({by:t.name+' (hired)',date:now()});toast(`Request sent to ${t.name} — NDA signed`);closeM()}
+
+// ---------- add product ----------
+function addCost(){const rt=$('a_rt').value,sl=+$('a_sl').value||0,rv=+$('a_rv').value||0,bo=$('a_bo').checked;
+ const cr=rt==='credits'?sl:0,eur=(rt==='cash'?rv*sl:0)+(bo?2:0);const e=eur?canSpend(eur):null;
+ $('a_cost').innerHTML=`Cost: <b>${cr} credit${cr===1?'':'s'}</b> + <b>€${eur}</b> (you have ${S.me.credits} credits, €${S.me.balance}; loss limit €${S.me.spent}/${S.me.lossLimit})${e?`<br><b style="color:var(--acc)">⚠ ${esc(e)}</b>`:''}${cr>S.me.credits?'<br><b style="color:var(--acc)">⚠ Not enough credits — test other products to earn more.</b>':''}`}
+const lines=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
+function addProduct(){const name=$('a_name').value.trim(),tag=$('a_tag').value.trim();if(!name||!tag)return toast('Add a name and a pitch');
+ const v={jobs:lines('v_jobs'),pains:lines('v_pains'),gains:lines('v_gains'),prods:lines('v_prods'),relievers:lines('v_rel'),creators:lines('v_cre')};
+ if(Object.values(v).some(a=>!a.length))return toast('Fill every part of the Value Proposition Canvas');
+ const rt=$('a_rt').value,sl=Math.max(1,+$('a_sl').value||1),rvRaw=$('a_rv').value.trim(),bo=$('a_bo').checked;
+ if(rt!=='credits'&&!rvRaw)return toast('Describe the perk or set € per test');
+ const cr=rt==='credits'?sl:0,eur=(rt==='cash'?(+rvRaw||0)*sl:0)+(bo?2:0);
+ if(cr>S.me.credits)return toast('Not enough credits');if(eur){const e=canSpend(eur);if(e)return toast(e)}
+ S.me.credits-=cr;if(eur)spend(eur,'launching '+name);
+ const reward=rt==='credits'?{type:'credits'}:rt==='cash'?{type:'cash',amount:+rvRaw}:{type:'perk',text:rvRaw};
+ const p=P('p'+Date.now(),name,tag,$('a_seg').value,'me',0,false,reward,sl,v.jobs,v.pains,v.gains,v.prods,v.relievers,v.creators,$('a_kw').value.split(',').map(s=>s.trim()).filter(Boolean));
+ p.boosted=bo;S.products.unshift(p);log('Published '+name);toast('Published! Moderators will review it for ★ Promising.');go('discover')}
+
+// ---------- profile actions ----------
+function topUp(){S.me.balance+=10;log('Topped up €10 (demo)');render()}
+function setLoss(){const v=Math.max(0,+$('lossIn').value||0);S.me.lossLimit=v;log('Set affordable loss limit to €'+v);render()}
+function confirmReset(){return true}
+function reset(){S=seed();save();toast('Demo data reset');go('discover')}
+const RULES=[
+ [/student|univers|ism|class|course/i,'Post in your university group chats and ask 2 lecturers to mention it in class.'],
+ [/game|gamer|discord|twitch/i,'Share a playable demo in 3 Discord servers you are already in, plus an indie game subreddit.'],
+ [/code|develop|program|github|web/i,'Write a short "I built this in a weekend" post on a dev community and link it from your GitHub README.'],
+ [/design|figma|ui|ux/i,'Post before/after screens on a design portfolio site and tag the tools you used.'],
+ [/tiktok|instagram|video|edit|content|youtube/i,'Make 3 short videos showing the problem → your fix. Short video reach costs €0.'],
+ [/café|cafe|shop|owner|business|boss|work/i,'Ask that business owner to put a QR code at the counter in exchange for free use.'],
+ [/friend|family|parent|team|club|sport/i,'Personally message 20 people you know and ask each to bring one more person.'],
+ [/linkedin|network|intern/i,'Post your build story on LinkedIn and ask your network for 5 intros.']
+];
+function birdSuggest(){S.me.bird={who:$('b_who').value,know:$('b_know').value,whom:$('b_whom').value};
+ if(!Object.values(S.me.bird).join('').trim())return toast('Fill at least one field');log('Updated bird-in-hand profile');render()}
+function birdHTML(){const t=Object.values(S.me.bird).join(' ');if(!t.trim())return '';
+ const out=RULES.filter(([r])=>r.test(t)).map(([,s])=>s);
+ out.push('Swap tests with other founders here for free credits — they become your first partners.');
+ out.push('Ask every early customer one question: "Who else has this problem?"');
+ return `<div class="hint"><b>Your zero-cost channels (from your own means):</b><ul class="clean">${out.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`}
+
+$('modT').onchange=e=>{mod=e.target.checked;toast(mod?'Moderator mode on — you can curate ★ Promising':'Moderator mode off');render()};
+render();
+</script>
+</body>
+</html>
