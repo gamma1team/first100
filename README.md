@@ -16,3 +16,4 @@ Customer segments	Each product picks a segment, and users can filter by it
 Value Proposition Canvas	Required when adding a product, and shown on each product page
 Prototype notes
 All data is demo data stored in the browser. There are no real payments and the NDAs are not legally binding; both are planned for the next version.
+Final Version
